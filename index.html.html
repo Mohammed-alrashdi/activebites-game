@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ActiveBites</title>
+    <style>
+        body { 
+            font-family: 'Comic Sans MS', cursive, sans-serif; 
+            text-align: center; 
+            background-color: #f0f8ff; 
+            color: #333; 
+            padding: 20px; 
+            transition: 0.3s; 
+        }
+        h1 { color: #ff4500; font-size: 2.5em; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .stage { 
+            background-color: #ffffff; 
+            border: 4px dashed #32cd32; 
+            border-radius: 20px; 
+            padding: 30px; 
+            margin: 20px auto; 
+            display: none; 
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.1); 
+        }
+        .active { display: block; }
+        button { 
+            background-color: #ff8c00; 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            font-size: 1.2em; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            margin: 10px; 
+            transition: 0.3s; 
+        }
+        button:hover { background-color: #e07b00; transform: scale(1.05); }
+        .reward-text { color: #32cd32; font-weight: bold; font-size: 1.5em; margin: 15px 0; }
+        .discount-code { 
+            background-color: #ffd700; 
+            color: #d2691e; 
+            padding: 15px 30px; 
+            border-radius: 10px; 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            display: inline-block; 
+            margin-top: 15px; 
+            letter-spacing: 3px;
+            border: 3px dashed #ff8c00;
+        }
+        #lang-selection { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div id="lang-selection" class="stage active">
+            <h1>Choose Your Language</h1>
+            <h1 style="font-family: Arial, sans-serif;">اختر لغتك</h1>
+            <button onclick="setLanguage('en')">English</button>
+            <button onclick="setLanguage('ar')">العربية</button>
+        </div>
+
+        <div id="game-content" style="display: none;">
+            <h1 id="main-title">🌟 Welcome to ActiveBites! 🌟</h1>
+            <p id="main-desc">Get ready to move, play, and earn rewards for your next healthy snack!</p>
+
+            <div id="stage1" class="stage active">
+                <h2 id="s1-title">Stage 1: The Jumping Bean</h2>
+                <p id="s1-desc">Do 15 jumping jacks to get your heart pumping!</p>
+                <button id="s1-btn" onclick="nextStage(1)">I Did It!</button>
+            </div>
+
+            <div id="stage2" class="stage">
+                <h2 id="s2-title">Stage 2: The Power Walk</h2>
+                <p id="s2-desc">Walk quickly in place for 2 full minutes!</p>
+                <button id="s2-btn" onclick="nextStage(2)">Finished!</button>
+            </div>
+
+            <div id="stage3" class="stage">
+                <h2 id="s3-title">Stage 3: The Super Stretch</h2>
+                <p id="s3-desc">Reach for the sky and touch your toes 10 times!</p>
+                <button id="s3-btn" onclick="nextStage(3)">All Done!</button>
+            </div>
+
+            <div id="reward-screen" class="stage">
+                <h2 id="r-title">Congratulations! 🎉</h2>
+                <p id="r-desc1">You completed all the physical activities!</p>
+                <p class="reward-text" id="r-desc2">You earned 50 Reward Points!</p>
+                <p id="r-desc3">Use this code to get a discount on your next ActiveBites purchase:</p>
+                <div class="discount-code">ACTIVE50</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dictionary containing all text in English and Arabic
+        const translations = {
+            en: {
+                dir: "ltr",
+                mainTitle: "🌟 Welcome to ActiveBites! 🌟",
+                mainDesc: "Get ready to move, play, and earn rewards for your next healthy snack!",
+                s1Title: "Stage 1: The Jumping Bean",
+                s1Desc: "Do 15 jumping jacks to get your heart pumping!",
+                s1Btn: "I Did It!",
+                s2Title: "Stage 2: The Power Walk",
+                s2Desc: "Walk quickly in place for 2 full minutes!",
+                s2Btn: "Finished!",
+                s3Title: "Stage 3: The Super Stretch",
+                s3Desc: "Reach for the sky and touch your toes 10 times!",
+                s3Btn: "All Done!",
+                rTitle: "Congratulations! 🎉",
+                rDesc1: "You completed all the physical activities!",
+                rDesc2: "You earned 50 Reward Points!",
+                rDesc3: "Use this exact code at checkout to claim your discount:"
+            },
+            ar: {
+                dir: "rtl",
+                mainTitle: "🌟 مرحباً بكم في أكتيف بايتس! 🌟",
+                mainDesc: "استعد للحركة واللعب واكسب مكافآت لوجبتك الخفيفة الصحية القادمة!",
+                s1Title: "المرحلة الأولى: حبة الفاصوليا القافزة",
+                s1Desc: "قم بعمل 15 تمرين قفز لتنشيط الدورة الدموية!",
+                s1Btn: "لقد فعلتها!",
+                s2Title: "المرحلة الثانية: المشي السريع",
+                s2Desc: "امشِ بسرعة في مكانك لمدة دقيقتين كاملتين!",
+                s2Btn: "أنهيت النشاط!",
+                s3Title: "المرحلة الثالثة: التمدد الخارق",
+                s3Desc: "المس أصابع قدميك ثم ارفع يديك عالياً 10 مرات!",
+                s3Btn: "انتهيت من كل شيء!",
+                rTitle: "مبروك! 🎉",
+                rDesc1: "لقد أكملت جميع الأنشطة البدنية بنجاح!",
+                rDesc2: "لقد كسبت 50 نقطة مكافأة!",
+                rDesc3: "استخدم هذا الكود عند الدفع للحصول على خصمك:"
+            }
+        };
+
+        // Function to apply the chosen language
+        function setLanguage(lang) {
+            // Change reading direction (left-to-right or right-to-left)
+            document.getElementById('html-tag').setAttribute('dir', translations[lang].dir);
+            
+            // Inject translated text into the HTML elements
+            document.getElementById('main-title').innerText = translations[lang].mainTitle;
+            document.getElementById('main-desc').innerText = translations[lang].mainDesc;
+            document.getElementById('s1-title').innerText = translations[lang].s1Title;
+            document.getElementById('s1-desc').innerText = translations[lang].s1Desc;
+            document.getElementById('s1-btn').innerText = translations[lang].s1Btn;
+            document.getElementById('s2-title').innerText = translations[lang].s2Title;
+            document.getElementById('s2-desc').innerText = translations[lang].s2Desc;
+            document.getElementById('s2-btn').innerText = translations[lang].s2Btn;
+            document.getElementById('s3-title').innerText = translations[lang].s3Title;
+            document.getElementById('s3-desc').innerText = translations[lang].s3Desc;
+            document.getElementById('s3-btn').innerText = translations[lang].s3Btn;
+            document.getElementById('r-title').innerText = translations[lang].rTitle;
+            document.getElementById('r-desc1').innerText = translations[lang].rDesc1;
+            document.getElementById('r-desc2').innerText = translations[lang].rDesc2;
+            document.getElementById('r-desc3').innerText = translations[lang].rDesc3;
+
+            // Hide language selection and show the game
+            document.getElementById('lang-selection').classList.remove('active');
+            document.getElementById('game-content').style.display = 'block';
+        }
+
+        // Function to move to the next physical activity
+        function nextStage(current) {
+            document.getElementById('stage' + current).classList.remove('active');
+            if(current < 3) {
+                document.getElementById('stage' + (current + 1)).classList.add('active');
+            } else {
+                document.getElementById('reward-screen').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
